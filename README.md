@@ -1,5 +1,7 @@
 # Hückel Nullity at Fixed Cycle Data in End-Rung Ladders and Oriented Theta Rings
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24735769.svg)](https://doi.org/10.5281/zenodo.24735769)
+
 **Haohe Chen · Independent Researcher · 2 December 2026**
 
 [Read the preprint (PDF)](paper/subcubic-huckel-nullity-lean4.pdf) · [LaTeX source](paper/main.tex) · [Theorem and reproducibility audit](AUDIT.md)
