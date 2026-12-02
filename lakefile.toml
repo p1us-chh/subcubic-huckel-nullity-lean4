@@ -1,0 +1,13 @@
+name = "subcubic_huckel_nullity_lean4"
+version = "1.0.0"
+defaultTargets = ["SubcubicHuckelNullity"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SubcubicHuckelNullity"
+srcDir = "lean"
+roots = ["SubcubicHuckelNullity.Defs", "SubcubicHuckelNullity.SanityCheck", "SubcubicHuckelNullity.Target", "SubcubicHuckelNullity.Proof", "DeepDiveExpansionFollowup6.Defs", "DeepDiveExpansionFollowup6.SanityCheck", "DeepDiveExpansionFollowup6.Target", "DeepDiveExpansionFollowup6.Proof"]

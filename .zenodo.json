@@ -1,0 +1,22 @@
+{
+  "title": "Hückel Nullity at Fixed Cycle Data in End-Rung Ladders and Oriented Theta Rings",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For open end-rung ladders with unit edge weights, 13 edges per rail is the first span at which equal simple-cycle counts of every length permit different rational adjacency nullities. Two connected 28-vertex witnesses have nullities 0 and 2, perfect matchings and maximum vertex-disjoint square packing three.</p><p>For rings of n seven-site theta cells, with n even and at least two, all labelled orientations have the same binary cycle space and exactly 2<sup>n+1</sup> perfect matchings. The nullity equals the number of cyclic orientation agreements. Each even nullity j between 0 and n occurs for twice the binomial coefficient C(n,j) labelled words. The artifact includes the paper, both Lean 4.36 proofs, verification entry points, exact Python computations and a theorem-to-source audit.</p>",
+  "creators": [
+    {
+      "name": "Chen, Haohe"
+    }
+  ],
+  "keywords": [
+    "Hückel nullity",
+    "algebraic graph theory",
+    "homometric sets",
+    "perfect matchings",
+    "cycle matroids",
+    "theta graphs",
+    "Lean 4"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}

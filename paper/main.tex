@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=29mm,right=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyvrb}
+\usepackage{upquote}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Hückel Nullity at Fixed Cycle Data in End-Rung Ladders and Oriented Theta Rings},
+  pdfauthor={Haohe Chen},
+  pdfsubject={Adjacency nullity, homometric rung sets, and labelled cycle spaces},
+  pdfkeywords={Hückel nullity, homometry, perfect matchings, cycle matroids, Lean 4}
+}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\kk}{\kappa}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\bonds}{\mathcal B}
+\DeclareMathOperator{\rank}{rank}
+\newlist{clauses}{enumerate}{1}
+\setlist[clauses]{label=\textup{(\roman*)},leftmargin=2.45em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\urlstyle{same}
+\raggedbottom
+
+\title{Hückel Nullity at Fixed Cycle Data in\\
+End-Rung Ladders and Oriented Theta Rings}
+\author{Haohe Chen\\[-1pt]\small Independent Researcher}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much of the zero eigenspace of a molecular graph is determined by its
+cycles and perfect matchings? For open two-rail ladders with both end rungs,
+we prove that the first span at which identical simple-cycle counts permit
+different adjacency nullities is 13 edges per rail. Two explicit 28-vertex
+witnesses have nullities 0 and 2, matching deficiency zero and maximum
+vertex-disjoint square packing three. We then join seven-site theta cells
+into rings. At each even size \(n\ge2\), all orientations of the \(n\) cells
+give the same binary cycle space on a common set of \(9n\) bond labels and
+exactly \(2^{n+1}\) perfect matchings. Yet the nullity equals the number of
+cyclic agreements between consecutive orientation bits. Every even value
+\(j\) from 0 to \(n\) occurs for exactly \(2\binom nj\) labelled words.
+Both results concern the unit-weight adjacency matrix over \(\Q\) and have
+been checked in Lean~4.36.
+\end{abstract}
+
+\section{Introduction and main results}
+
+A Kekulé structure pairs the vertices of a molecular graph along bonds.
+It certifies that every vertex can be covered, but an adjacency zero mode
+can persist even in the presence of a perfect matching. For a balanced
+bipartite graph, write the adjacency matrix in terms of its square
+biadjacency block \(B\). The permanent of \(B\) counts perfect matchings.
+In the determinant of \(B\), the same matchings occur with signs and can
+cancel. Gutman's algebraic structure count uses this distinction for
+alternant molecular graphs \cite{gutman}. A structural condition can rule
+out cancellation. For bipartite graphs without a cycle of length divisible
+by four, Jaume, Molina and Pastine prove that adjacency rank is twice the
+matching number \cite{jaume}. A square is the shortest cycle excluded by
+that hypothesis.
+
+We ask what happens when the graph contains squares and we are given its
+cycle data as well as matching information. Write \(\eta(G)\) for rational
+adjacency nullity, \(c_k(G)\) for the number of unoriented simple cycles of
+length \(k\), and \(\sigma_4(G)\) for the largest number of vertex-disjoint
+squares. The first family consists of two path rails of equal span \(s\),
+joined by compulsory end rungs and any subset of the interior rungs.
+
+\begin{theorem}[Sharp ladder threshold]\label{thm:ladder}\leavevmode
+\begin{clauses}
+\item There exist end-rung ladders \(P,Q\) of span \(13\) such that each is
+connected, has maximum degree at most three and admits a perfect matching.
+For every \(k\in\N\) with \(k\ge3\), \(c_k(P)=c_k(Q)\).
+The greatest attainable square packing size is three in each graph, and
+\(\eta(P)=0,\ \eta(Q)=2\).
+\item For every \(s\in\N\) with \(s<13\) and all end-rung ladders \(P,Q\)
+of span \(s\), if \(c_k(P)=c_k(Q)\) for every \(k\ge3\), then
+\(\eta(P)=\eta(Q)\).
+\end{clauses}
+\end{theorem}
+
+The witnesses have 14 columns and hence 28 vertices each. Their matching
+deficiencies vanish because both have a perfect matching. The lower bound
+uses cycle counts alone.
+
+In the second family a cyclic word \(w\in\{0,1\}^n\) specifies which
+terminal of each seven-site theta cell faces its successor. Denote the
+resulting graph by \(G_w\), the map from bond labels to unordered site
+pairs by \(b_w\), and the family of even-degree bond-label sets by
+\(\cs_w\). Let \(a(w)\) count positions at which the bit agrees with the
+next bit, including the last-to-first comparison. Write \(\kk(G)\) for
+the number of perfect matchings.
+
+\begin{theorem}[Oriented theta rings]\label{thm:ring}
+For every even integer \(n\ge2\), the following statements hold.
+\begin{clauses}
+\item For every \(w\in\{0,1\}^n\), the map \(b_w\) is injective and
+\(E(G_w)=\operatorname{range}(b_w)\). The graph \(G_w\) is bipartite and
+Hamiltonian, its maximum degree equals three,
+\(\kk(G_w)=2^{n+1}\), and \(\eta(G_w)=a(w)\).
+\item For all \(w,w'\in\{0,1\}^n\) and every subset \(S\) of the common
+finite bond-label set \(\bonds_n\), \(S\in\cs_w\) if and only if
+\(S\in\cs_{w'}\).
+\item Fix the cell indices and cyclic direction. For every \(j\in\N\),
+the number of labelled words of nullity \(j\) is
+\[
+ \#\{w\in\{0,1\}^n:\eta(G_w)=j\}
+ =\begin{cases}
+      2\binom nj,& j\ \text{even},\\
+      0,&j\ \text{odd},
+   \end{cases}
+ \qquad \binom nj=0\quad(j>n).
+\]
+\end{clauses}
+\end{theorem}
+
+A nonempty even subgraph contains a cycle, and a cycle has no smaller
+nonempty even subset. Hence the circuits are exactly the inclusion-minimal
+nonempty even edge sets. In particular,
+Theorem~\ref{thm:ring}(ii) fixes individual circuits under the identity
+on labels. At \(n=4\), part~(iii) gives \(2,12,2\) indexed words of
+nullities \(0,2,4\), respectively. All 16 graphs have 32 perfect matchings.
+
+Python and AI assisted in discovering the constructions and proofs.
+The Lean~4.36 kernel independently checked both results
+(Section~\ref{sec:audit}).
+
+\section{Formal definitions and notation}\label{sec:defs}
+
+All graphs here are finite, simple and undirected. Their adjacency
+matrix \(A_G\) has zero diagonal and entry 1 at each adjacent pair.
+We use
+\[
+ \eta(G)=|V(G)|-\rank_{\Q} A_G,\qquad
+ \operatorname{def}(G)=|V(G)|-2\nu(G),
+\]
+where \(\nu(G)\) is the maximum size of a matching. A graph is
+\emph{Kekulean} if it has a spanning perfect matching, and \emph{subcubic}
+if its maximum degree is at most three. In the unit-hopping Hückel
+model with site energy set to zero, \(\eta(G)\) is the dimension of the
+zero-energy eigenspace. Rank agrees over \(\Q\) and \(\mathbb R\) because
+it is determined by the nonvanishing of minors.
+
+\paragraph{Ladders.}
+Let \(s\in\N=\{0,1,\ldots\}\) and
+\(\{0,s\}\subseteq R\subseteq\{0,\ldots,s\}\). The vertices of
+\(L_s(R)\) are \((h,i)\), \(h\in\{0,1\}\), \(0\le i\le s\).
+Rail edges join \((h,i)\) to \((h,i+1)\), and a rung joins \((0,i)\)
+to \((1,i)\) precisely when \(i\in R\). At \(s=0\) the two end rungs
+coincide. For \(k\ge3\), \(c_k(G)\) counts subgraphs isomorphic to
+\(C_k\), each once. The ambient graph can have additional edges between
+their vertices. A square packing of size \(p\) consists of \(p\) such
+copies of \(C_4\) with pairwise disjoint vertex sets.
+
+\paragraph{Theta rings.}
+In cell \(i\in\mathbb Z/n\mathbb Z\), the six bonds along the path
+\(0,1,\ldots,6\) have labels \((i,0),\ldots,(i,5)\) in order. The
+chords \(03,16\) have labels \((i,6),(i,7)\), respectively. The paths
+between branch sites 1 and 3 have lengths \(2,2,4\)
+(Figure~\ref{fig:cell}). The ordered ports (incoming, outgoing) are
+\((0,6)\) for \(w_i=0\) and \((6,0)\) for \(w_i=1\).
+Bond \((i,8)\) joins the outgoing port of \(i\) to the incoming port
+of \(i+1\) modulo \(n\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.77cm,
+  site/.style={circle,fill=white,draw=black,inner sep=0pt,minimum size=5.1mm,font=\small},
+  port/.style={site,double,double distance=.65pt,minimum size=5.2mm},
+  every path/.style={line width=.6pt}]
+\node[site] (a) at (0,0) {1};
+\node[site] (b) at (4.8,0) {3};
+\node[port] (p) at (2.4,1) {0};
+\node[site] (c) at (2.4,0) {2};
+\node[port] (q) at (1.05,-1.05) {6};
+\node[site] (f) at (2.4,-1.05) {5};
+\node[site] (g) at (3.75,-1.05) {4};
+\draw (a)--(p)--(b) (a)--(c)--(b) (a)--(q)--(f)--(g)--(b);
+\end{tikzpicture}
+\caption{The cell \(\Theta(2,2,4)\). Double circles mark the two
+attachment sites. Of the two terminals, only site 0 can have nonzero
+amplitude in a zero mode.}\label{fig:cell}
+\end{figure}
+
+Thus \(G_w\) has \(7n\) sites and \(\bonds_n=(\mathbb Z/n\mathbb Z)
+\times\{0,\ldots,8\}\). For \(S\subseteq\bonds_n\), form the spanning
+subgraph with edge set \(b_w(S)\). Membership in \(\cs_w\) means that all
+its vertex degrees are even. Identifying \(S\) with its indicator vector
+realizes \(\cs_w\) as a subspace of \(\F_2^{\bonds_n}\).
+
+\section{Proof architecture and key constructions}\label{sec:proofs}
+
+\subsection{Ladder cycles and the zero-energy recurrence}
+
+Take a simple cycle and let \(i\le j\) be its extreme columns. A single
+column cannot contain a cycle. For each cut between successive columns
+from \(i\) to \(j\), the cycle crosses a positive even number of times.
+Only two rail edges cross that cut, so it uses both. Every interior site
+on either rail now has its two incident cycle edges. At each extreme
+the rung must complete the cycle. Conversely, any two rungs enclose
+one such perimeter, including when further rungs lie inside it. Hence
+\begin{equation}\label{eq:distance}
+ c_{2d+2}\bigl(L_s(R)\bigr)
+ =m_d(R)\coloneqq\#\{i:i\in R,\ i+d\in R\}\qquad(d\ge1).
+\end{equation}
+All odd cycle counts vanish. The cycle profile therefore records the
+multiset of positive pairwise distances of \(R\). Rung sets with this
+same multiset are \emph{homometric}, in the terminology of the inverse
+problem studied by Rosenblatt and Seymour \cite{rosenblatt}.
+
+Let \(r_i=\mathbf 1_{i\in R}\), and set amplitudes just outside the two
+ends to zero. At site \((h,i)\) the zero-energy equation is
+\[
+ x_{h,i-1}+r_i x_{1-h,i}+x_{h,i+1}=0 .
+\]
+For each choice of initial rail, follow alternate rails in successive
+columns. In either resulting sequence \(f_i\), the equation on the
+opposite rail at column \(i\) gives \(f_{i+1}=-r_i f_i-f_{i-1}\).
+Define the integer coefficients
+\begin{equation}\label{eq:transfer}
+ q_{-1}=0,\qquad q_0=1,\qquad
+ q_{i+1}=-r_iq_i-q_{i-1}\quad(0\le i\le s).
+\end{equation}
+Then \(f_i=q_i f_0\). The two sequences have independent starting values,
+one at each site in column zero. Each satisfies the far boundary
+condition exactly when \(q_{s+1}f_0=0\). Consequently the full kernel has
+dimension two if \(q_{s+1}=0\), and dimension zero otherwise. The
+distance multiset in \eqref{eq:distance} and the ordered recurrence
+in \eqref{eq:transfer} can now be compared on the same rung sets.
+
+\subsection{The threshold witnesses and the lower-bound certificate}
+
+The two ladders in Figure~\ref{fig:ladders} have rung sets
+\begin{align*}
+ R_P&=\{0,1,3,4,7,8,9,13\},&
+ R_Q&=\{0,1,5,6,7,9,10,13\}.
+\end{align*}
+There is a short algebraic certificate for homometry. Write
+\(p_R(z)=\sum_{i\in R}z^i\). The coefficient of \(z^d\) in
+\(p_R(z)p_R(z^{-1})\) is \(m_d(R)\) for \(d>0\). Set
+\[
+ g(z)=1-z^2+z^3,\qquad
+ h(z)=(1+z+z^2)(1+z^8)+z^3(1+z).
+\]
+Multiplication gives \(p_{R_P}(z)=g(z)h(z)\) and
+\(p_{R_Q}(z)=g(z)z^{10}h(z^{-1})\). Reversing the factor \(h\)
+therefore preserves the entire distance profile. For \(d=1,\ldots,13\)
+the multiplicities are
+\[
+ (4,2,3,4,3,3,2,2,2,1,0,1,1).
+\]
+These give all even cycle counts from length 4 through 28. In particular
+there are four squares and no 24-cycle. Substitution into
+\eqref{eq:transfer} gives \(q_{14}=-1\) for \(P\) and \(q_{14}=0\) for
+\(Q\), hence rational ranks 28 and 26. The perimeter connects every
+vertex, each vertex has degree at most three, and the rail edges in the
+column pairs \((0,1),(2,3),\ldots,(12,13)\) on both rails give a
+perfect matching of the whole graph.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.68cm,y=.72cm]
+\foreach \base/\name/\list in {1.45/P/{0,1,3,4,7,8,9,13},0/Q/{0,1,5,6,7,9,10,13}} {
+  \begin{scope}[yshift=\base cm]
+    \node[left] at (-.28,.34) {\(\name\)};
+    \draw[line width=.48pt] (0,0)--(13,0) (0,.68)--(13,.68);
+    \foreach \i in \list {\draw[line width=.86pt] (\i,0)--(\i,.68);}
+    \foreach \i in {0,...,13} {
+      \fill (\i,0) circle[radius=1.12pt]; \fill (\i,.68) circle[radius=1.12pt];
+    }
+  \end{scope}
+}
+\foreach \i in {0,...,13} {\node[below,font=\scriptsize] at (\i,-.08) {\i};}
+\end{tikzpicture}
+\caption{The two span-13 ladders on the same column scale. Each has four
+adjacent rung pairs, with exactly one overlap between their squares.}
+\label{fig:ladders}
+\end{figure}
+
+In \(P\), disjoint squares start at columns \(0,3,7\). Every square
+meets one of the three vertices on the top rail in columns \(0,3,8\).
+In \(Q\), disjoint squares start at \(0,5,9\), and the corresponding
+hitting columns are \(0,6,9\). The disjoint triples and the three-vertex
+hitting sets certify both square packing maxima.
+
+The two witnesses also have the same order 28, matching number 14 and
+cyclomatic number \(34-28+1=7\). General nullity bounds in terms of
+these three parameters apply to both graphs \cite{tam}. Here the full
+cycle profile and the optimum square packing coincide as well.
+
+For minimality, encode \(R\) by \(M=\sum_{i\in R}2^i\).
+The number of set bits of \(M\mathbin{\&}(M\mathbin{\gg}d)\) is
+\(m_d(R)\), where \(\&\) is bitwise intersection and \(\gg\) is right
+shift. At each \(s<13\) the Lean proof lists all masks below \(2^{s+1}\)
+with bits \(0,s\) set. It stores each profile as the base-16 integer
+\(F=\sum_{d=1}^s m_d(R)16^{s-d}\) and pairs it with the Boolean value
+of \(q_{s+1}=0\). Here \(m_d(R)\le s+1-d<16\). A recursive check splits
+mixed lists on successive bits of \(F\) and accepts a leaf only when
+all its Boolean values agree. Equal profiles follow the same branch.
+A proof of this implication and kernel evaluation of the check on all
+13 spans establish Theorem~\ref{thm:ladder}(ii). There is one mask at
+span zero and \(2^{s-1}\) at each positive span, for 4,096 masks in this
+lower-bound check.
+
+\begin{table}[htbp]
+\centering
+\caption{Independent enumeration by span. A pair is unordered and each
+rung set is taken up to reflection. The \(0\)--\(10\) column gives the
+count at each of those spans.}\label{tab:homometry}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Span \(s\) & \(0\)--\(10\) & 11 & 12 & 13\\
+\midrule
+Pairs with the same cycle profile & 0 & 2 & 6 & 12\\
+Such pairs with different nullities & 0 & 0 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row in Table~\ref{tab:homometry} is enumerated by OEIS A401047
+\cite{oeis}. Among the first eight ambiguous pairs, all at spans 11 and
+12, each pair has equal nullities. Thus the extra spectral condition
+changes the first possible span.
+
+\clearpage
+\subsection{What reversing a theta cell preserves}
+
+Internal bonds are distinct, and connectors run between cells. Even for
+\(n=2\), the two connectors use different ports at both ends. Thus \(b_w\)
+is injective and exhausts the edge set. Concatenating the cell paths from
+incoming to outgoing port gives a Hamiltonian cycle.
+The coloring \((i,a)\mapsto i+a\bmod 2\), using the representatives
+\(i=0,\ldots,n-1\), is proper. Internal bonds change site parity, and
+both ports have even site number, so the cell indices supply the color
+change across a connector. Evenness of \(n\) gives the change across the
+closing bond. Sites 1 and 3 have internal degree three, and each port
+gains exactly one external neighbor. Thus \(\Delta(G_w)=3\).
+
+Fix a set \(S\) of labels which yields even degree at every site.
+Summing degrees in one cell counts each selected internal bond twice.
+The number of selected incident connectors is therefore even, so the
+incoming and outgoing connectors are either both selected or both absent.
+In either case exchanging the port roles leaves the degree contribution
+at each local site unchanged. Applying this observation to all cells and
+then interchanging \(w,w'\) proves Theorem~\ref{thm:ring}(ii).
+
+In a perfect matching, the seven sites of a cell require an odd number
+of incident matching connectors, hence exactly one. The connectors
+alternate around the ring in two possible patterns, also when \(n=2\).
+Removing the covered port leaves two internal completions. Removing 0 leaves the hexagon on sites
+\(1,\ldots,6\). Removing 6 forces \(45\) and leaves the square
+\(0,1,2,3\). Each global pattern has \(2^n\) independent internal
+completions. Conversely these choices reconstruct a unique perfect
+matching, giving \(\kk(G_w)=2^{n+1}\).
+
+\subsection{How a connector removes zero modes}
+
+In one cell write \(y_a\) for the amplitude at site \(a\), and \(u,v\) for
+the amplitudes at the external neighbors of sites 0 and 6, respectively.
+The rows of the zero-energy equation at sites 1, 3 and 5 give
+\[
+ y_0+y_2+y_6=0,\qquad y_0+y_2+y_4=0,\qquad y_4+y_6=0 .
+\]
+Over \(\Q\) this forces \(y_4=y_6=0\) and \(y_2=-y_0\). Rows 2 and 4
+give \(y_3=-y_1\) and \(y_5=y_1\). The two remaining rows at 0 and 6
+now determine \(u\) and \(y_1\). Writing \(t=y_0\), all seven equations
+are equivalent to
+\begin{equation}\label{eq:shape}
+ u=0,\qquad
+ (y_0,\ldots,y_6)=(t,-v/2,-t,v/2,0,-v/2,0).
+\end{equation}
+This also gives the extension from terminal amplitudes to the full
+site vector.
+
+The two terminal numbers on a connector depend on its consecutive bits
+as follows.
+\[
+\begin{array}{c@{\qquad}cccc}
+ (w_i,w_{i+1}) & (0,0)&(0,1)&(1,0)&(1,1)\\
+ (\mathrm{out}_i,\mathrm{in}_{i+1}) &(6,0)&(6,6)&(0,0)&(0,6)
+\end{array}
+\]
+A \(1\to0\) transition joins two sites numbered 0. At each end, \(u=0\)
+forces the other cell's \(t\) to vanish. These transitions have disjoint
+endpoints. Every other site 0 faces a site 6, whose amplitude already
+vanishes. Assigning arbitrary rational \(t_i\)'s to the remaining cells
+now fixes every external \(v\). Equation~\eqref{eq:shape} extends this
+assignment uniquely to a zero mode. Reading the site-0 amplitudes is the
+linear inverse.
+
+With \(b\) transitions \(1\to0\), the dimension is \(n-2b\). There are
+also \(b\) transitions \(0\to1\), since the signed changes sum to zero.
+Thus \(n-2b=a(w)\). For the population, choose \(j\) agreement positions
+and an initial bit. Change the bit at each other position. The word closes
+exactly when \(n-j\) is even. Since \(n\) is even, there are two words per
+agreement set of even size and none of odd size. At the endpoints of the
+range, alternating words give nullity zero and constant words give nullity \(n\).
+
+\clearpage
+\section{Lean 4 formalization and verification audit}\label{sec:audit}
+
+Both formalizations use Mathlib's simple-graph adjacency matrix and its
+rank over \(\Q\). The ladder proof identifies cycle subgraphs with their
+two extreme rungs before computing any distance profile. Its finite
+minimality test uses \texttt{decide +kernel}. In the ring proof,
+\texttt{tile\_kernel} gives \eqref{eq:shape}, and restriction to the free
+cells is proved to be a linear bijection. The counts of words and of
+perfect-matching subgraphs each come from an explicit bijection.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Physical lines in the release sources, including comments and
+blank lines. The last column records the axiom set of the verified
+target.}\label{tab:lean}
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+Module & Defs & Sanity & Target & Proof & Verify & Total & Axioms\\
+\midrule
+\texttt{SubcubicHuckelNullity}    & 59 & 83 & 21 & 729 & 9 & 901 & \(\mathcal A\)\\
+\texttt{DeepDiveExpansionFollowup6} & 60 & 82 & 26 & 793 & 10 & 971 & \(\mathcal A\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here \(\mathcal A=\{\texttt{propext},\ \texttt{Classical.choice},\
+\texttt{Quot.sound}\}\). A fresh project build used the release sources
+and cached dependencies pinned by the manifest (Mathlib v4.36.0).
+Both verifier files exited successfully and printed exactly
+\(\mathcal A\). The ten Lean files contain zero proof placeholders or
+custom axioms. The ring proof produced twelve linter warnings for unused
+simplifier arguments. The release audit gives the full declaration names,
+commands, toolchain commit and verification output.
+
+The following declarations are read directly from the two \texttt{Target.lean}
+files. They give the exact statements of Theorems~\ref{thm:ladder}
+and~\ref{thm:ring}, respectively.
+\VerbatimInput[fontsize=\footnotesize,firstline=12,lastline=19]{../lean/SubcubicHuckelNullity/Target.lean}
+\VerbatimInput[fontsize=\footnotesize,firstline=15,lastline=24]{../lean/DeepDiveExpansionFollowup6/Target.lean}
+
+As a separate check, the packaged Python programs compared ladder cycles
+and full rational ranks on 4,223 representatives up to reflection through
+span 13. For the rings they tested all 21,844 reduced matrices for even
+\(n\) through 14 and compared full graphs in 361 cases. The universal
+ring result follows from the kernel parametrization and counting
+bijections for arbitrary even \(n\).
+
+\clearpage
+\section{Discussion and open questions}
+
+The ladders give a spectral refinement of the homometry problem.
+Their cycle counts record every distance between rungs, yet those
+distances can be assigned to the ordered rail positions in different
+ways. Equation~\eqref{eq:transfer} detects a difference in boundary
+conditions for the first time at span 13. Can one characterize, from
+the common distance polynomial \(\sum_{d\ge1}m_dz^d\), which homometric
+classes contain
+both a singular and a nonsingular ladder?
+
+For the rings the entire set of labelled circuits stays fixed. This
+fits Whitney's theory of 2-isomorphism and its formulation by switches
+\cite{whitney,fomin}. Van der Holst proved that maximum positive
+semidefinite nullity, corrected by the component count, is a
+cycle-matroid invariant \cite{holst}. Here one prescribed adjacency
+matrix per graph has a nullity range of width \(n\) on \(7n\) vertices,
+even with the unsigned matching count fixed. The cell calculation
+suggests a further question. Which two-terminal bipartite cells have
+both a constant number of matching completions after either terminal
+is removed and a local zero mode whose restriction to the terminals
+is nonzero at exactly one port? A classification could identify other families in which
+terminal reversal admits an exact nullity formula.
+
+\begin{thebibliography}{9}
+\bibitem{gutman}
+I.~Gutman, A method for enumeration of the algebraic structure count of
+non-branched cata-condensed molecules, \emph{Croatica Chemica Acta}
+\textbf{48} (1976), 289--296.
+\href{https://hrcak.srce.hr/file/289582}{Publisher's full text}.
+
+\bibitem{jaume}
+D.~A. Jaume, G.~Molina and A.~Pastine, On the null structure of bipartite
+graphs without cycles of length a multiple of 4, preprint (2018).
+\href{https://arxiv.org/abs/1810.05802}{arXiv:1810.05802}.
+
+\bibitem{rosenblatt}
+J.~Rosenblatt and P.~D. Seymour, The structure of homometric sets,
+\emph{SIAM Journal on Algebraic and Discrete Methods} \textbf{3} (1982),
+343--350. \href{https://doi.org/10.1137/0603035}{doi:10.1137/0603035}.
+
+\bibitem{tam}
+B.-S. Tam and T.-H. Huang, Nullities of graphs with given order, matching
+number and cyclomatic number revisited, \emph{Linear Algebra and its
+Applications} \textbf{535} (2017), 105--140.
+\href{https://doi.org/10.1016/j.laa.2017.08.024}{doi:10.1016/j.laa.2017.08.024}.
+
+\bibitem{oeis}
+M.~Mantovanelli, A401047, unordered pairs of distinct integer point sets
+of given diameter with the same multiset of pairwise distances, in
+\emph{The On-Line Encyclopedia of Integer Sequences} (2026).
+\href{https://oeis.org/A401047}{OEIS A401047}.
+
+\bibitem{whitney}
+H.~Whitney, 2-isomorphic graphs, \emph{American Journal of Mathematics}
+\textbf{55} (1933), 245--254.
+\href{https://doi.org/10.2307/2371127}{doi:10.2307/2371127}.
+
+\bibitem{fomin}
+F.~V. Fomin and P.~A. Golovach, Kernelization of Whitney switches,
+\emph{28th Annual European Symposium on Algorithms (ESA 2020)},
+LIPIcs \textbf{173} (2020), Art.~48.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2020.48}{Publisher's edition}.
+
+\bibitem{holst}
+H.~van der Holst, On the maximum positive semi-definite nullity and the
+cycle matroid of graphs, \emph{Electronic Journal of Linear Algebra}
+\textbf{18} (2009), 192--201.
+\href{https://doi.org/10.13001/1081-3810.1304}{doi:10.13001/1081-3810.1304}.
+\end{thebibliography}
+\end{document}

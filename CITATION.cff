@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this formalization."
+type: software
+title: "Hückel Nullity at Fixed Cycle Data in End-Rung Ladders and Oriented Theta Rings"
+authors:
+  - family-names: Chen
+    given-names: Haohe
+    affiliation: Independent Researcher
+version: "1.0.0"
+license: MIT
+keywords:
+  - Hückel nullity
+  - homometric sets
+  - perfect matchings
+  - cycle matroids
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Hückel Nullity at Fixed Cycle Data in End-Rung Ladders and Oriented Theta Rings"
+  authors:
+    - family-names: Chen
+      given-names: Haohe
+      affiliation: Independent Researcher
+  year: 2026
+  notes: "Preprint with accompanying Lean 4.36 proofs."
